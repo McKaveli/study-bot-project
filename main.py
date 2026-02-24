@@ -12,6 +12,16 @@ load_dotenv()
 
 app = FastAPI(title="Study Bot - With Memory")
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # LLM setup
 llm = ChatGroq(
     model="llama-3.3-70b-versatile",
